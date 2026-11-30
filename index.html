@@ -1,226 +1,743 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pieapplesmp &mdash; Minecraft Survival Server</title>
-  <meta name="description" content="Pieapplesmp is a friendly, lag-free Minecraft survival server. Join a long-term world, claim your land, and build with the community." />
+  <title>Pieapple SMP — เซิร์ฟเวอร์ Minecraft เอาชีวิตรอด</title>
+  <meta name="description" content="Pieapple SMP เซิร์ฟเวอร์ Minecraft survival ภาษาไทย เล่นได้ทั้ง Java และ Bedrock โลกไม่รีเซ็ต ไม่มีขายของโกง ระบบเคลมที่ดิน และชุมชนที่อบอุ่น" />
+  <meta name="theme-color" content="#06080f" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="aurora" aria-hidden="true"></div>
+  <div class="bg-aurora" aria-hidden="true"></div>
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+    <span class="orb orb-4"></span>
+  </div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <div class="top-notice">
+    <p class="beta-note">
+      <span class="beta-dot" aria-hidden="true"></span>
+      The server is not in full version yet — now in <strong>Beta</strong>
+    </p>
+  </div>
 
   <header class="nav" id="nav">
     <div class="nav-inner">
-      <a href="#home" class="logo" title="Pieapplesmp">
-        <img src="logo.jpeg" alt="Pieapplesmp" class="logo-img" />
-        Pieapple<span class="logo-accent"> SMP</span>
+      <a href="#home" class="logo" aria-label="Pieapple SMP หน้าหลัก">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span class="logo-text">Pieapple<em>SMP</em></span>
       </a>
-      <nav class="nav-links">
-        <a href="#about">About</a>
-        <a href="#features">Features</a>
-        <a href="#rules">Rules</a>
-        <a href="#join">Join</a>
+
+      <nav class="nav-links" id="navLinks" aria-label="เมนูหลัก">
+        <a href="#home" class="active">หน้าหลัก</a>
+        <a href="#join">วิธีเข้าร่วม</a>
+        <a href="#team">ทีมงาน</a>
+        <a href="#rules">กฎเซิร์ฟเวอร์</a>
       </nav>
-      <a href="#join" class="btn btn-primary btn-sm">Play Now</a>
+
+      <div class="nav-side">
+        <a href="#join" class="btn btn-primary btn-sm">เล่นเลย</a>
+        <button class="nav-toggle" id="navToggle" aria-label="เปิดเมนู" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main>
-    <section id="home" class="hero">
-      <div class="hero-inner reveal">
-        <span class="pill">
-          <span class="pill-dot"></span>
-          Season 1 &middot; Now Live
-        </span>
-        <h1 class="hero-title">
-          Build your world on <span class="grad">Pieapple SMP</span>
-        </h1>
-        <p class="hero-sub">
-          A chill, lag-free Minecraft survival server with a long-term world,
-          friendly community, and zero pay-to-win. Claim your land and start your story today.
-        </p>
+    <!-- ================= HOME ================= -->
+    <section class="hero" id="home">
+      <div class="hero-media" aria-hidden="true"></div>
+      <div class="hero-blocks" aria-hidden="true">
+        <span class="server-logo" aria-label="โลโก้เซิร์ฟเวอร์ Pieapple SMP"></span>
+        <span class="cube c1"></span>
+        <span class="cube c2"></span>
+        <span class="cube c3"></span>
+      </div>
+      <div class="hero-inner">
+        <div class="hero-copy reveal">
+          <span class="pill">
+            <span class="pill-dot"></span>
+            Season 1 · เปิดให้เล่นแล้ววันนี้
+          </span>
 
-        <div class="hero-cta">
-          <a href="#join" class="btn btn-primary">How to Join</a>
-          <a href="#features" class="btn btn-ghost">Explore Features</a>
-        </div>
+          <div class="hero-title-wrap">
+            <span class="server-logo" aria-label="โลโก้เซิร์ฟเวอร์ Pieapple SMP"></span>
+            <h1 class="hero-title">
+              สร้างโลกของคุณ<br />
+              บน <span class="grad">Pieapple SMP</span>
+            </h1>
+          </div>
 
-        <div class="server-card stack" id="ipCard">
-          <div class="server-row" data-edition="java" title="Click to copy">
-            <div class="server-card-left">
-              <span class="server-label">Java Edition</span>
-              <span class="server-ip" id="ipValueJava">mc.pieapplesmp.pp.ua</span>
+          <p class="hero-sub">
+            เซิร์ฟเวอร์ Minecraft survival ภาษาไทยที่เล่นลื่น โลกไม่รีเซ็ต
+            ไม่มีระบบขายของโกง มีระบบเคลมที่ดิน และชุมชนที่พร้อมต้อนรับคุณ
+            ไม่ว่าคุณจะเล่น Java หรือ Bedrock
+          </p>
+
+          <div class="hero-cta">
+            <a href="#join" class="btn btn-primary">
+              วิธีเข้าร่วมเซิร์ฟเวอร์
+              <svg viewBox="0 0 24 24" class="btn-ico"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#team" class="btn btn-ghost">รู้จักทีมงาน</a>
+          </div>
+
+          <div class="hero-badges">
+            <span>Java Edition</span>
+            <span>Bedrock Edition</span>
+            <span>เวอร์ชัน 1.16+</span>
+            <span>เล่นฟรี ไม่มี pay-to-win</span>
+          </div>
+
+          <div class="server-card reveal" id="ipCard">
+            <div class="card-tabs" role="tablist" aria-label="เลือกแพลตฟอร์ม">
+              <button class="tab active" data-tab="java" role="tab" aria-selected="true">Java Edition</button>
+              <button class="tab" data-tab="bedrock" role="tab" aria-selected="false">Bedrock Edition</button>
             </div>
-            <div class="server-card-right">
-              <span class="status" id="statusJava">
+
+            <div class="server-row" data-panel="java">
+              <div class="server-info">
+                <span class="server-label">IP เซิร์ฟเวอร์ Java</span>
+                <span class="server-ip" data-address="play.pieapplesmp.pp.ua">play.pieapplesmp.pp.ua</span>
+              </div>
+              <button class="copy-btn" data-copy="play.pieapplesmp.pp.ua">
+                <svg viewBox="0 0 24 24" class="ico"><rect x="9" y="9" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3h-7A2.5 2.5 0 0 0 3 5.5v7A2.5 2.5 0 0 0 5.5 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <span>คัดลอก</span>
+              </button>
+            </div>
+
+            <div class="server-row is-hidden" data-panel="bedrock">
+              <div class="server-info">
+                <span class="server-label">ที่อยู่เซิร์ฟเวอร์ Bedrock</span>
+                <span class="server-ip" data-address="play.pieapplesmp.pp.ua">
+                  play.pieapplesmp.pp.ua
+                  <span class="ip-port">พอร์ต 25974</span>
+                </span>
+              </div>
+              <button class="copy-btn" data-copy="play.pieapplesmp.pp.ua">
+                <svg viewBox="0 0 24 24" class="ico"><rect x="9" y="9" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3h-7A2.5 2.5 0 0 0 3 5.5v7A2.5 2.5 0 0 0 5.5 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <span>คัดลอก</span>
+              </button>
+            </div>
+
+            <div class="server-foot">
+              <span class="status" id="serverStatus">
                 <span class="status-dot"></span>
-                <span id="statusTextJava">Checking&hellip;</span>
+                <span id="statusText">กำลังตรวจสอบ…</span>
               </span>
-              <span class="copy-hint" id="ipCopyJava">Copy</span>
-            </div>
-          </div>
-          <div class="server-row" data-edition="bedrock" data-address="mc.pieapplesmp.pp.ua" title="Click to copy">
-            <div class="server-card-left">
-              <span class="server-label">Bedrock Edition</span>
-              <span class="server-ip">
-                <span class="ip-host" id="ipValueBedrock">mc.pieapplesmp.pp.ua</span>
-                <span class="ip-port">Port: 19132</span>
-              </span>
-            </div>
-            <div class="server-card-right">
-              <span class="support" id="statusBedrock">
-                <span id="statusTextBedrock">Checking&hellip;</span>
-              </span>
-              <span class="copy-hint" id="ipCopyBedrock">Copy</span>
+              <span class="server-note">เวอร์ชัน 1.16+ · Java / Bedrock</span>
             </div>
           </div>
         </div>
 
-        <div class="stats">
-          <div class="stat">
-            <span class="stat-num" id="statPlayers">--</span>
-            <span class="stat-label">Players Online</span>
+        <aside class="hero-side reveal">
+          <div class="mini-panel">
+            <div class="mini-head">
+              <span class="mini-title">สถานะเซิร์ฟเวอร์</span>
+              <span class="live-badge">LIVE</span>
+            </div>
+            <div class="mini-grid">
+              <div class="mini-stat">
+                <span class="mini-num" id="statPlayers">--</span>
+                <span class="mini-label">ผู้เล่นออนไลน์</span>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-num">99.9%</span>
+                <span class="mini-label">อัปไทม์</span>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-num">1.16+</span>
+                <span class="mini-label">เวอร์ชัน</span>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-num">0</span>
+                <span class="mini-label">รีเซ็ตโลก</span>
+              </div>
+            </div>
+            <div class="mini-bars" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
           </div>
-          <div class="stat-divider"></div>
-          <div class="stat">
-            <span class="stat-num">99.9%</span>
-            <span class="stat-label">Uptime</span>
-          </div>
-          <div class="stat-divider"></div>
-          <div class="stat">
-            <span class="stat-num">1.21+</span>
-            <span class="stat-label">Version</span>
-          </div>
-          <div class="stat-divider"></div>
-          <div class="stat">
-            <span class="stat-num">Java/Bedrock</span>
-            <span class="stat-label">Cross-play</span>
-          </div>
+        </aside>
+      </div>
+
+      <a href="#join" class="scroll-hint" aria-label="เลื่อนลง">
+        <span></span>
+      </a>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>SURVIVAL</span><i>◆</i><span>NO PAY-TO-WIN</span><i>◆</i><span>LAND CLAIM</span><i>◆</i><span>JAVA + BEDROCK</span><i>◆</i><span>COMMUNITY EVENTS</span><i>◆</i><span>โลกไม่รีเซ็ต</span><i>◆</i>
+        <span>SURVIVAL</span><i>◆</i><span>NO PAY-TO-WIN</span><i>◆</i><span>LAND CLAIM</span><i>◆</i><span>JAVA + BEDROCK</span><i>◆</i><span>COMMUNITY EVENTS</span><i>◆</i><span>โลกไม่รีเซ็ต</span><i>◆</i>
+      </div>
+    </div>
+
+    <section class="stat-band" aria-label="ข้อมูลสรุปของเซิร์ฟเวอร์">
+      <div class="stat-band-inner">
+        <div class="stat-item reveal">
+          <span class="stat-value" data-count="12">12</span>
+          <span class="stat-key">กฎที่ชัดเจน</span>
+        </div>
+        <div class="stat-item reveal">
+          <span class="stat-value" data-count="4">4</span>
+          <span class="stat-key">ทีมงานดูแล</span>
+        </div>
+        <div class="stat-item reveal">
+          <span class="stat-value" data-count="0">0</span>
+          <span class="stat-key">รีเซ็ตโลก</span>
+        </div>
+        <div class="stat-item reveal">
+          <span class="stat-value" data-count="2">2</span>
+          <span class="stat-key">แพลตฟอร์ม · Java + Bedrock</span>
         </div>
       </div>
     </section>
 
-    <section id="about" class="section">
+    <!-- ================= ABOUT ================= -->
+    <section class="section" id="about">
       <div class="section-head reveal">
-        <span class="eyebrow">About the server</span>
-        <h2 class="section-title">A server built by players, for players</h2>
+        <span class="eyebrow">เกี่ยวกับเซิร์ฟเวอร์</span>
+        <h2 class="section-title">สร้างโดยผู้เล่น เพื่อผู้เล่น</h2>
         <p class="section-lead">
-          Pieapple SMP  keeps things fair, fun, and fast. No resets, no pay-to-win &mdash;
-          just a stable world where your builds and friendships last.
+          Pieapple SMP เน้นความแฟร์ สนุก และลื่นไหล ไม่รีเซ็ตโลก ไม่มีขายของโกง
+          — แค่โลกที่มั่นคงที่ผลงานและมิตรภาพของคุณอยู่ได้ยาว ๆ
         </p>
       </div>
-      <div class="cards">
-        <article class="card reveal">
-          <div class="card-icon icon-green">&#127961;</div>
-          <h3>Long-term World</h3>
-          <p>No map resets. Your creations and progress are safe forever.</p>
+
+      <div class="feature-grid">
+        <article class="feature reveal">
+          <div class="feature-ico">
+            <svg viewBox="0 0 24 24"><path d="M3 21V9l6-4v4l6-4v4l6-4v16z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>โลกอยู่ยาว</h3>
+          <p>ไม่มีการรีเซ็ตแมพ ผลงานและความคืบหน้าของคุณปลอดภัยตลอดไป</p>
         </article>
-        <article class="card reveal">
-          <div class="card-icon icon-blue">&#128101;</div>
-          <h3>Active Community</h3>
-          <p>Team up with builders, miners, and adventurers in weekly events.</p>
+
+        <article class="feature reveal">
+          <div class="feature-ico">
+            <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.8 20c0-3.4 2.8-5.6 6.2-5.6s6.2 2.2 6.2 5.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M16.4 4.6a3.2 3.2 0 0 1 0 6.2M17.8 14.8c2.2.6 3.6 2.3 3.6 5.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </div>
+          <h3>ชุมชนคึกคัก</h3>
+          <p>รวมตัวกับนักสร้าง นักขุด และนักผจญภัยในอีเวนต์ทุกสัปดาห์</p>
         </article>
-        <article class="card reveal">
-          <div class="card-icon icon-gold">&#9881;</div>
-          <h3>Fair Gameplay</h3>
-          <p>No pay-to-win. Cosmetic ranks only &mdash; never an advantage.</p>
+
+        <article class="feature reveal">
+          <div class="feature-ico">
+            <svg viewBox="0 0 24 24"><path d="M12 15.5A3.5 3.5 0 1 0 12 8.5a3.5 3.5 0 0 0 0 7z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6 1.7 1.7 0 0 0 10 3.04V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9v.01a1.7 1.7 0 0 0 1.56 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>เกมแฟร์</h3>
+          <p>ไม่มี pay-to-win ยศมีแค่ของตกแต่งเท่านั้น ไม่ให้เปรียบใคร</p>
         </article>
       </div>
     </section>
 
-    <section id="features" class="section section-tint">
+    <!-- ================= FEATURES ================= -->
+    <section class="section" id="features">
       <div class="section-head reveal">
-        <span class="eyebrow">What's inside</span>
-        <h2 class="section-title">Everything you need to thrive</h2>
+        <span class="eyebrow">ทำไมต้อง Pieapple SMP</span>
+        <h2 class="section-title">ทุกอย่างที่นักสร้างโลกต้องมี</h2>
+        <p class="section-lead">ระบบครบ ดูแลจริง ไม่มีอะไรต้องกลัวว่าจะโดนดักทาง</p>
       </div>
-      <div class="features">
-        <div class="feature reveal">
-          <svg viewBox="0 0 24 24" class="feat-icon"><path d="M3 11l9-8 9 8M5 10v10h14V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <h3>Land Claiming</h3>
-          <p>Protect your builds from grief with easy, powerful claim tools.</p>
-        </div>
-        <div class="feature reveal">
-          <svg viewBox="0 0 24 24" class="feat-icon"><path d="M3 3v18h18M7 14l4-4 3 3 5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <h3>Player Economy</h3>
-          <p>Run shops, trade, and build your fortune in a player-driven market.</p>
-        </div>
-        <div class="feature reveal">
-          <svg viewBox="0 0 24 24" class="feat-icon"><path d="M12 2l3 7h7l-6 4 2 8-6-4-6 4 2-8-6-4h7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-          <h3>Ranked Rewards</h3>
-          <p>Earn daily and weekly rewards just for playing and progressing.</p>
-        </div>
-        <div class="feature reveal">
-          <svg viewBox="0 0 24 24" class="feat-icon"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          <h3>Custom Events</h3>
-          <p>Unique mobs, boss fights, and community events keep things fresh.</p>
-        </div>
-        <div class="feature reveal">
-          <svg viewBox="0 0 24 24" class="feat-icon"><path d="M4 6h16v12H4zM8 21h8M9 10l2 2-2 2M15 10l-2 2 2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <h3>Cross-play</h3>
-          <p>Play together on Java and Bedrock Edition with one server.</p>
-        </div>
-        <div class="feature reveal">
-          <svg viewBox="0 0 24 24" class="feat-icon"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-          <h3>Anti-Grief</h3>
-          <p>Active moderation and rollbacks keep the world safe for everyone.</p>
-        </div>
+
+      <div class="feature-grid">
+        <article class="feature reveal">
+          <div class="feature-ico">
+            <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>เคลมที่ดินได้</h3>
+          <p>ป้องกันบ้านและของสะสมของคุณจาก griefer ด้วยระบบเคลมที่ใช้งานง่าย</p>
+        </article>
+
+        <article class="feature reveal">
+          <div class="feature-ico">
+            <svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 14l4-4 3 3 5-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>เศรษฐกิจผู้เล่น</h3>
+          <p>เปิดร้าน ค้าขาย และสร้างฐานะในตลาดที่ผู้เล่นเป็นคนกำหนดราคาเอง</p>
+        </article>
+
+        <article class="feature reveal">
+          <div class="feature-ico">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-6 4 2 8-6-4-6 4 2-8-6-4h7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>รางวัลประจำวัน</h3>
+          <p>เล่นทุกวันก็ได้รางวัล สะสมแต้มแลกของแต่งตัวและยศ cosmetic</p>
+        </article>
+
+        <article class="feature reveal">
+          <div class="feature-ico">
+            <svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </div>
+          <h3>อีเวนต์พิเศษ</h3>
+          <p>บอสใหม่ ม็อบหายาก และกิจกรรมชุมชนที่จัดทุกสัปดาห์ ไม่มีเบื่อ</p>
+        </article>
+
+        <article class="feature reveal">
+          <div class="feature-ico">
+            <svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM8 21h8M9 10l2 2-2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>เล่นข้ามแพลตฟอร์ม</h3>
+          <p>Java และ Bedrock อยู่ในเซิร์ฟเวอร์เดียวกัน เล่นกับเพื่อนได้ทุกเครื่อง</p>
+        </article>
+
+        <article class="feature reveal">
+          <div class="feature-ico">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>กันโกง กัน grief</h3>
+          <p>ทีมงานดูแลตลอด มีระบบ rollback คืนพื้นที่ที่ถูกทำลายให้ทันที</p>
+        </article>
       </div>
     </section>
 
-    <section id="rules" class="section">
+    <!-- ================= GALLERY ================= -->
+    <section class="section section-alt" id="gallery">
       <div class="section-head reveal">
-        <span class="eyebrow">House rules</span>
-        <h2 class="section-title">Play nice, build big</h2>
+        <span class="eyebrow">ผลงานในเซิร์ฟเวอร์</span>
+        <h2 class="section-title">โลกที่ผู้เล่นช่วยกันสร้าง</h2>
+        <p class="section-lead">ทุกบล็อกมาจากฝีมือของคนในเซิร์ฟเวอร์ กดที่ภาพเพื่อดูขนาดใหญ่</p>
       </div>
-      <ol class="rules">
-        <li class="reveal"><span>01</span> Be respectful to all players and staff.</li>
-        <li class="reveal"><span>02</span> No cheating, hacking, or bug exploitation.</li>
-        <li class="reveal"><span>03</span> No griefing or stealing from others.</li>
-        <li class="reveal"><span>04</span> Keep chat friendly &mdash; no spam or hate speech.</li>
-        <li class="reveal"><span>05</span> Use common sense and have fun!</li>
-      </ol>
-    </section>
 
-    <section id="join" class="section section-join">
-      <div class="join-card reveal">
-        <h2 class="join-title">Ready to play?</h2>
-        <p class="join-sub">Join thousands of players in the Pieapple SMP world.</p>
-        <div class="steps">
-          <div class="step">
-            <span class="step-num">1</span>
-            <p>Open Minecraft (Java or Bedrock).</p>
+      <div class="gallery-grid">
+        <button class="tile reveal" data-anim="zoom" data-full="build-1.jpg" data-caption="ปราสาทริมผา — ภาพ AI-generated (concept art)">
+          <img src="build-1.jpg" alt="ปราสาทหินและไม้สปรูซริมหน้าผาในเซิร์ฟเวอร์" loading="lazy" />
+          <span class="tile-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21M11 8v6M8 11h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+          <span class="tile-label"><strong>ปราสาทริมผา</strong><span>AI-generated concept</span></span>
+        </button>
+
+        <button class="tile reveal" data-anim="zoom" data-full="build-2.jpg" data-caption="ตลาดผู้เล่น — ภาพ AI-generated (concept art)">
+          <img src="build-2.jpg" alt="ถนนตลาดร้านค้าของผู้เล่นในเซิร์ฟเวอร์" loading="lazy" />
+          <span class="tile-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21M11 8v6M8 11h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+          <span class="tile-label"><strong>ตลาดผู้เล่น</strong><span>AI-generated concept</span></span>
+        </button>
+
+        <button class="tile reveal" data-anim="zoom" data-full="build-3.jpg" data-caption="ฟาร์มขั้นบันได — ภาพ AI-generated (concept art)">
+          <img src="build-3.jpg" alt="ฟาร์มขั้นบันไดยามพระอาทิตย์ขึ้น" loading="lazy" />
+          <span class="tile-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21M11 8v6M8 11h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+          <span class="tile-label"><strong>ฟาร์มขั้นบันได</strong><span>AI-generated concept</span></span>
+        </button>
+
+        <button class="tile reveal" data-anim="zoom" data-full="build-4.jpg" data-caption="สปอว์นกลางคืน — ภาพ AI-generated (concept art)">
+          <img src="build-4.jpg" alt="ลานสปอว์นกลางคืนพร้อมแสงจากตะเกียง" loading="lazy" />
+          <span class="tile-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21M11 8v6M8 11h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+          <span class="tile-label"><strong>สปอว์นกลางคืน</strong><span>AI-generated concept</span></span>
+        </button>
+        <button class="tile reveal" data-anim="zoom" data-full="build-5.webp" data-caption="โดมซากุระ — งานตกแต่งจากผู้เล่นในเซิร์ฟเวอร์">
+          <img src="build-5.webp" alt="โดมซากุระที่สร้างจากใบซากุระและโคมไฟในเซิร์ฟเวอร์" loading="lazy" />
+          <span class="tile-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21M11 8v6M8 11h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+          <span class="tile-label"><strong>โดมซากุระ</strong><span>Player build · จากในเซิร์ฟเวอร์จริง</span></span>
+        </button>
+      </div>
+    </section>
+    <section class="section section-alt" id="join">
+      <div class="section-head reveal">
+        <span class="eyebrow">How to join</span>
+        <h2 class="section-title">วิธีเข้าร่วมเซิร์ฟเวอร์</h2>
+        <p class="section-lead">ใช้เวลาไม่ถึงหนึ่งนาที ทำตาม 4 ขั้นตอนนี้ได้เลย</p>
+      </div>
+
+      <div class="join-wrap">
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step-num">01</span>
+            <div class="step-body">
+              <h3>เปิด Minecraft</h3>
+              <p>เข้าเกมเวอร์ชัน <strong>1.16 ขึ้นไป</strong> รองรับทั้ง Java Edition และ Bedrock Edition</p>
+            </div>
+          </li>
+          <li class="step reveal">
+            <span class="step-num">02</span>
+            <div class="step-body">
+              <h3>ไปที่ Multiplayer</h3>
+              <p>กด <strong>Multiplayer → Add Server</strong> (Bedrock: Play → Servers → Add Server)</p>
+            </div>
+          </li>
+          <li class="step reveal">
+            <span class="step-num">03</span>
+            <div class="step-body">
+              <h3>กรอก IP และพอร์ต</h3>
+              <p>คัดลอกที่อยู่ด้านขวาไปวางในช่อง Server Address แล้วกด <strong>Done</strong></p>
+            </div>
+          </li>
+          <li class="step reveal">
+            <span class="step-num">04</span>
+            <div class="step-body">
+              <h3>กด Join และเริ่มเล่น</h3>
+              <p>อ่านกฎให้ครบก่อนเข้าเล่น แล้วกดยอมรับกฎในเกม จากนั้นเริ่มสร้างโลกของคุณได้เลย</p>
+            </div>
+          </li>
+        </ol>
+
+        <aside class="join-card reveal">
+          <span class="cyber-label">SERVER ADDRESS</span>
+          <div class="addr-block">
+            <span class="addr-edition">Java Edition</span>
+            <button class="addr" data-copy="play.pieapplesmp.pp.ua">
+              <span class="addr-text">play.pieapplesmp.pp.ua</span>
+              <span class="addr-copy">คัดลอก</span>
+            </button>
           </div>
-          <div class="step">
-            <span class="step-num">2</span>
-            <p>Multiplayer &rarr; Add Server.</p>
+          <div class="addr-block">
+            <span class="addr-edition">Bedrock Edition · พอร์ต 25974</span>
+            <button class="addr" data-copy="play.pieapplesmp.pp.ua">
+              <span class="addr-text">play.pieapplesmp.pp.ua</span>
+              <span class="addr-copy">คัดลอก</span>
+            </button>
           </div>
-          <div class="step">
-            <span class="step-num">3</span>
-            <p>Enter the IP and hit Join!</p>
+
+          <div class="join-tips">
+            <p><span aria-hidden="true">✔</span> ไม่ต้องลงมอดหรือแพ็กใด ๆ</p>
+            <p><span aria-hidden="true">✔</span> ถ้าเข้าไม่ได้ ให้รีสตาร์ตเกมแล้วลองใหม่</p>
+            <p><span aria-hidden="true">✔</span> ต้องการความช่วยเหลือ ทักทีมงานใน Discord</p>
+          </div>
+
+          <a class="btn btn-primary btn-block" href="#team">ติดต่อทีมงาน</a>
+        </aside>
+      </div>
+
+      <div class="net-card reveal">
+        <div class="net-head">
+          <span class="cyber-label">NETWORK REQUIREMENT</span>
+          <h3>เข้าเล่นได้จากอินเทอร์เน็ตในประเทศไทยเท่านั้น</h3>
+          <p>เซิร์ฟเวอร์ปิดกั้น <strong>VPN / Proxy</strong> และเครือข่ายจากต่างประเทศ เพื่อไม่ให้ผู้เล่นที่ถูกแบนเปลี่ยนไอพีแล้วกลับเข้ามาเล่นใหม่ได้</p>
+        </div>
+        <div class="net-grid">
+          <div class="net-col net-ok">
+            <h4>✅ ค่ายที่เข้าได้</h4>
+            <div class="net-chips">
+              <span>AIS</span><span>True</span><span>DTAC</span><span>NT</span><span>3BB</span><span>AIS Fibre</span><span>True Online</span>
+            </div>
+          </div>
+          <div class="net-col net-no">
+            <h4>⚠️ เข้าไม่ได้</h4>
+            <p>VPN · Proxy · เครือข่ายต่างประเทศ หากเปิด VPN อยู่ กรุณาปิดก่อนเข้าเล่น ไม่เช่นนั้นจะเชื่อมต่อเซิร์ฟเวอร์ไม่ได้</p>
           </div>
         </div>
-        <div class="server-card center stack" id="ipCard2">
-          <div class="server-row center" data-edition="java" title="Click to copy">
-            <div class="server-card-left">
-              <span class="server-label">Java Edition</span>
-              <span class="server-ip" id="ipValue2Java">mc.pieapplesmp.pp.ua</span>
-            </div>
-            <span class="copy-hint" id="ipCopy2Java">Copy</span>
+      </div>
+    </section>
+
+    <!-- ================= TEAM ================= -->
+    <section class="section" id="team">
+      <div class="section-head reveal">
+        <span class="eyebrow">The crew</span>
+        <h2 class="section-title">ทีมงานของเรา</h2>
+        <p class="section-lead">คนที่อยู่เบื้องหลังทุกความสนุก ดูแลเซิร์ฟเวอร์และชุมชนตลอด 24 ชั่วโมง</p>
+      </div>
+
+      <div class="team-grid">
+        <article class="member reveal">
+          <div class="avatar av-green avatar-img">
+            <img src="goods112logo.png" alt="โลโก้ goods112" loading="lazy" />
           </div>
-          <div class="server-row center" data-edition="bedrock" data-address="mc.pieapplesmp.pp.ua" title="Click to copy">
-            <div class="server-card-left">
-              <span class="server-label">Bedrock Edition</span>
-              <span class="server-ip">
-                <span class="ip-host" id="ipValue2Bedrock">mc.pieapplesmp.pp.ua</span>
-                <span class="ip-port">Port: 19132</span>
-              </span>
-            </div>
-            <span class="copy-hint" id="ipCopy2Bedrock">Copy</span>
+          <span class="role role-owner">Owner</span>
+          <h3>goods112</h3>
+          <a class="team-link" href="https://goods112.pp.ua" target="_blank" rel="noopener noreferrer">goods112.pp.ua ↗</a>
+          <p class="member-desc">ผู้ก่อตั้งและเจ้าของเซิร์ฟเวอร์ ดูแลภาพรวมและการตัดสินใจสำคัญทั้งหมด</p>
+        </article>
+
+        <article class="member reveal">
+          <div class="avatar av-lime avatar-img">
+            <img src="augustTHlogo.jpeg" alt="โลโก้ AugustTH" loading="lazy" />
           </div>
+          <span class="role role-co">Co-Owner</span>
+          <h3>AugustTH</h3>
+          <p class="handle">@augustth</p>
+          <p class="member-desc">ดูแลทีมงาน ประสานงานทุกฝ่าย และช่วยพัฒนาเซิร์ฟเวอร์</p>
+        </article>
+
+        <article class="member reveal">
+          <div class="avatar av-blue avatar-img">
+            <img src="finologo.jpeg" alt="โลโก้ Fino_rio" loading="lazy" />
+          </div>
+          <span class="role role-co">Co-Owner</span>
+          <h3>
+            <a class="member-name-link" href="https://www.tiktok.com/@fino_rio?lang=en" target="_blank" rel="noopener noreferrer" aria-label="Fino_rio บน TikTok">
+              Fino_rio
+              <span class="name-arrow" aria-hidden="true">↗</span>
+            </a>
+          </h3>
+          <p class="handle">Oreo</p>
+          <a class="team-link" href="https://www.tiktok.com/@fino_rio?lang=en" target="_blank" rel="noopener noreferrer">TikTok · @fino_rio ↗</a>
+          <p class="member-desc">ดูแลระบบในเกม จัดอีเวนต์ และประสบการณ์ของผู้เล่น</p>
+        </article>
+
+        <article class="member reveal">
+          <div class="avatar av-violet avatar-img">
+            <img src="Namkrublogo.png" alt="โลโก้ Namkrub" loading="lazy" />
+          </div>
+          <span class="role role-admin">Admin</span>
+          <h3>Namkrub</h3>
+          <p class="handle">@namkrub</p>
+          <p class="member-desc">ดูแลความเรียบร้อยในเซิร์ฟเวอร์และจัดการปัญหาของผู้เล่น</p>
+        </article>
+      </div>
+
+      <div class="team-note reveal">
+        <p>อยากร่วมทีมงาน? เปิดรับสมัครผู้ช่วยดูแลและนักสร้างเป็นระยะ ติดตามประกาศได้ใน Discord ของเซิร์ฟเวอร์</p>
+      </div>
+    </section>
+
+    <!-- ================= RULES ================= -->
+    <section class="section section-alt" id="rules">
+      <div class="section-head reveal">
+        <span class="eyebrow">กฎระเบียบเซิร์ฟเวอร์</span>
+        <h2 class="section-title">กฎระเบียบ PIEAPPLE SMP</h2>
+        <p class="section-lead">เพื่อให้ทุกคนเล่นร่วมกันได้อย่างสนุกและปลอดภัย กรุณาอ่านและปฏิบัติตามกฎอย่างเคร่งครัด — การเข้าเล่นถือว่ายอมรับกฎทั้งหมด</p>
+      </div>
+
+      <div class="rules-layout">
+                <ol class="rules-list">
+          <li class="rule reveal">
+            <span class="rule-idx">01</span>
+            <div>
+              <h3>🚫 ห้ามทำลายหรือขโมยของ</h3>
+              <p>ห้าม Griefing, Stealing หรือทำลายสิ่งก่อสร้างและทรัพย์สินของผู้เล่นอื่นโดยไม่ได้รับอนุญาต</p>
+            </div>
+          </li>
+
+          <li class="rule reveal">
+            <span class="rule-idx">02</span>
+            <div>
+              <h3>🛡️ ห้ามโกงทุกรูปแบบ</h3>
+              <p>ห้ามใช้ Hacked Client, X-ray, Exploit หรือโปรแกรมใด ๆ ที่ทำให้ได้เปรียบผู้เล่นอื่นอย่างไม่เป็นธรรม</p>
+            </div>
+          </li>
+
+          <li class="rule reveal">
+            <span class="rule-idx">03</span>
+            <div>
+              <h3>🐛 ห้าม Dupe ไอเทม</h3>
+              <p>ห้ามทำซ้ำไอเทม (Duplication) หรือใช้บั๊กของเกมเพื่อแสวงหาผลประโยชน์</p>
+            </div>
+          </li>
+
+          <li class="rule reveal">
+            <span class="rule-idx">04</span>
+            <div>
+              <h3>💬 ห้ามสแปมแชท</h3>
+              <p>ห้ามส่งข้อความซ้ำ ๆ ฟลัดแชท พิมพ์ตัวอักษรใหญ่ติดกัน หรือก่อกวนการสนทนา</p>
+            </div>
+          </li>
+
+          <li class="rule reveal">
+            <span class="rule-idx">05</span>
+            <div>
+              <h3>📢 ห้ามโฆษณา</h3>
+              <p>ห้ามโฆษณาเซิร์ฟเวอร์ เกม หรือบริการอื่น ๆ โดยไม่ได้รับอนุญาต</p>
+            </div>
+          </li>
+
+          <li class="rule reveal">
+            <span class="rule-idx">06</span>
+            <div>
+              <h3>🤝 ห้ามคุกคามผู้เล่น</h3>
+              <p>ห้ามใช้คำหยาบคาย เหยียดหยาม ดูหมิ่น หรือคุกคามผู้เล่นคนอื่นทุกรูปแบบ</p>
+            </div>
+          </li>
+
+          <li class="rule reveal">
+            <span class="rule-idx">07</span>
+            <div>
+              <h3>🔒 ห้ามเปิดเผยข้อมูลส่วนตัว</h3>
+              <p>ห้าม Doxxing ข่มขู่ หรือเผยแพร่ข้อมูลส่วนตัวของผู้อื่นโดยไม่ได้รับอนุญาต</p>
+            </div>
+          </li>
+
+          <li class="rule reveal">
+            <span class="rule-idx">08</span>
+            <div>
+              <h3>🔞 ห้ามเนื้อหา NSFW</h3>
+              <p>ห้ามเผยแพร่เนื้อหาลามกหรือไม่เหมาะสมผ่านแชท ป้าย หนังสือ หรือสิ่งก่อสร้างภายในเกม</p>
+            </div>
+          </li>
+
+          <li class="rule reveal">
+            <span class="rule-idx">09</span>
+            <div>
+              <h3>🚷 ห้ามหลบเลี่ยงบทลงโทษ</h3>
+              <p>ห้ามใช้บัญชีสำรอง (Alt Account) เพื่อหลบหนีการลงโทษจากทีมงาน</p>
+            </div>
+          </li>
+
+          <li class="rule reveal">
+            <span class="rule-idx">10</span>
+            <div>
+              <h3>⚖️ เคารพทีมงาน</h3>
+              <p>ให้ความร่วมมือกับทีมงาน และเคารพการตัดสินใจในการดูแลเซิร์ฟเวอร์</p>
+            </div>
+          </li>
+
+          <li class="rule reveal">
+            <span class="rule-idx">11</span>
+            <div>
+              <h3>💡 ใช้สามัญสำนึก</h3>
+              <p>หากการกระทำใดส่งผลกระทบหรือสร้างความเดือดร้อนให้ผู้อื่น กรุณาหลีกเลี่ยงการกระทำนั้น</p>
+            </div>
+          </li>
+
+          <li class="rule reveal">
+            <span class="rule-idx">12</span>
+            <div>
+              <h3>🌐 ห้ามใช้ VPN / Proxy</h3>
+              <p>เซิร์ฟเวอร์รองรับเฉพาะอินเทอร์เน็ตจากผู้ให้บริการในประเทศไทย (AIS · True · DTAC · NT · 3BB · AIS Fibre · True Online) ห้ามใช้ VPN หรือ Proxy เพื่อเข้าสู่เซิร์ฟเวอร์ รวมถึงเพื่อหลบเลี่ยงการแบน</p>
+            </div>
+          </li>
+        </ol>
+
+        <aside class="punish reveal">
+          <h3>บันไดบทลงโทษ</h3>
+          <p class="punish-sub">PUNISHMENT · พิจารณาตามความรุนแรงและประวัติการกระทำ</p>
+
+          <div class="punish-group">
+            <h4>💬 ความผิดเกี่ยวกับแชท</h4>
+            <p class="punish-case">สแปม / พูดจาไม่เหมาะสม / ก่อกวน</p>
+            <ul>
+              <li><span class="lvl lvl-1">ครั้งที่ 1</span> ตักเตือน (Warning)</li>
+              <li><span class="lvl lvl-2">ครั้งที่ 2</span> ใบ้แชท 1 ชั่วโมง (Mute)</li>
+              <li><span class="lvl lvl-3">ครั้งที่ 3</span> ใบ้แชท 24 ชั่วโมง (Mute)</li>
+            </ul>
+          </div>
+
+          <div class="punish-group">
+            <h4>🏚️ ทำลายหรือขโมยทรัพย์สิน</h4>
+            <ul>
+              <li><span class="lvl lvl-1">ครั้งที่ 1</span> ตักเตือน + ย้อนคืนทรัพย์สิน</li>
+              <li><span class="lvl lvl-2">ครั้งที่ 2</span> แบนชั่วคราว 3 วัน</li>
+              <li><span class="lvl lvl-4">ครั้งที่ 3</span> แบนถาวร (Permanent Ban)</li>
+            </ul>
+          </div>
+
+          <div class="punish-group">
+            <h4>🛡️ โกงหรือใช้โปรแกรมช่วยเล่น</h4>
+            <p class="punish-case">แบนถาวรทันที โดยไม่ต้องตักเตือนล่วงหน้า</p>
+          </div>
+
+          <div class="punish-group">
+            <h4>🔒 Doxxing หรือข่มขู่คุกคาม</h4>
+            <p class="punish-case">แบนถาวรทันที และดำเนินการตามความเหมาะสม รวมถึงแจ้งความหากเข้าข่ายความผิดทางกฎหมาย</p>
+          </div>
+
+          <div class="punish-group">
+            <h4>🌐 ใช้ VPN / Proxy หลบแบน</h4>
+            <p class="punish-case">ตัดการเชื่อมต่อทันที และแบนถาวรทั้งบัญชีหลักและบัญชีสำรอง</p>
+          </div>
+
+          <p class="punish-foot">💌 พบปัญหาหรือพบผู้กระทำผิด? เปิด Ticket เพื่อคุยกับทีมงานได้ตลอดเวลา</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT US / PIEAPPLE SMP ================= -->
+    <section class="section" id="about-us">
+      <div class="section-head reveal">
+        <span class="eyebrow">เกี่ยวกับเรา</span>
+        <h2 class="section-title">🥧 PIEAPPLESMP</h2>
+        <p class="section-lead">🌳 Survival บ้าน ๆ เล่นได้ยาว ๆ ทั้งจาวา และเบ็ดล็อก!</p>
+      </div>
+
+      <div class="about-us-grid">
+        <article class="about-us-card reveal">
+          <h3>🌎 เกี่ยวกับเซิร์ฟ</h3>
+          <p>เซิร์ฟ Survival แนวบ้าน ๆ เน้นเล่นชิล ๆ สร้างบ้าน ทำฟาร์ม ขุดแร่ ซื้อขาย และเล่นกับเพื่อน</p>
+        </article>
+
+        <article class="about-us-card reveal">
+          <h3>✨ ระบบภายในเซิร์ฟ</h3>
+          <ul class="sys-list">
+            <li><strong>🏠 Protection</strong> — ปกป้องบ้านและพื้นที่ของคุณ</li>
+            <li><strong>🛒 Shop</strong> — ซื้อขายไอเทมและระบบเศรษฐกิจ</li>
+            <li><strong>🎵 Custom Music</strong> — เครื่องเล่นเพลง กำหนดเพลงเองได้</li>
+            <li><strong>🛡️ Anti-Cheat</strong> — ป้องกันและตรวจจับการใช้โปร</li>
+            <li><strong>🪓 Tree Capitator</strong> — ตัดต้นไม้ได้ทั้งต้นในครั้งเดียว</li>
+            <li><strong>⛏️ Vein Miner</strong> — ขุดแร่ที่เชื่อมกันได้พร้อมกัน</li>
+            <li><strong>⚙️ EssentialsX</strong>
+              <ul class="sub-list">
+                <li>🏡 Homes — ระบบบ้านและจุดกลับบ้าน</li>
+                <li>🌐 Warps — ระบบจุดวาร์ป</li>
+                <li>🌀 Teleport — ระบบวาร์ประหว่างผู้เล่น</li>
+                <li>💬 Private Message — แชทส่วนตัว</li>
+                <li>💰 Economy — ระบบเงิน</li>
+                <li>🎭 Nickname — เปลี่ยนชื่อแสดง</li>
+                <li>📨 Mail — ส่งข้อความถึงผู้เล่น</li>
+                <li>👤 Player Info — ข้อมูลผู้เล่น</li>
+                <li>🛠️ Moderation — ระบบดูแลผู้เล่น</li>
+                <li>🔧 Utility — ระบบอำนวยความสะดวก</li>
+              </ul>
+            </li>
+          </ul>
+        </article>
+
+        <article class="about-us-card reveal">
+          <h3>🎮 GAMEPLAY</h3>
+          <ul class="gameplay-list">
+            <li>🏡 สร้างบ้าน</li>
+            <li>🌾 ทำฟาร์ม</li>
+            <li>⛏️ ขุดเหมือง</li>
+            <li>🌳 ตัดไม้</li>
+            <li>🛒 ซื้อขาย</li>
+            <li>🎵 ฟังเพลง</li>
+            <li>👥 เล่นกับเพื่อน</li>
+            <li>🌎 สำรวจโลก Survival</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="server-info-card reveal">
+        <h3>📌 SERVER INFO</h3>
+        <div class="info-row">
+          <span class="info-label">🎮 IP</span>
+          <span class="info-value">play.pieapplesmp.pp.ua</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">🌐 VERSION</span>
+          <span class="info-value">1.7.2-ล่าสุด!</span>
+        </div>
+        <p class="info-note">Java Edition และ Bedrock Edition · พอร์ต Bedrock 25974</p>
+      </div>
+
+      <div class="highlight-card reveal">
+        <h3>🗄️ จุดเด่น — ระบบโกดังเก็บของขนาดใหญ่</h3>
+        <p>มีโกดังเก็บของขนาดใหญ่ให้ใช้จัดเก็บไอเทม แค่เข้าไปตั้งค่าช่องเก็บของแล้วระบบจะจัดเก็บให้พร้อมใช้</p>
+        <div class="vdo-wrap">
+          <video class="vdo-player" src="2026-11-22%2021-49-00.mp4" controls preload="metadata" playsinline poster=""></video>
+        </div>
+        <h4>วิธีใช้ (เหมือนวิดีโอสอน — ดูไฟล์ <code>2026-11-22 21-49-00.mp4</code>)</h4>
+        <ol class="howto-list">
+          <li>เปิด GUI โกดังเก็บของในเกม</li>
+          <li>เลือกช่องเก็บของที่ต้องการ</li>
+          <li>วาง/drop ไอเทมที่ต้องการเก็บ</li>
+          <li>ระบบจะจัดเก็บไอเทมพร้อมใช้</li>
+        </ol>
+        <p class="vdo-ref">📹 ไฟล์วิดีโอสอน: <code>2026-11-22 21-49-00.mp4</code></p>
+      </div>
+
+      <div class="about-us-cta reveal">
+        <p>🥧 แล้วมาสร้างเรื่องราวของคุณใน PIEAPPLESMP!</p>
+        <a href="#join" class="btn btn-primary">วิธีเข้าร่วมเซิร์ฟเวอร์</a>
+      </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="cta-section">
+      <div class="cta-card reveal">
+        <span class="eyebrow">พร้อมหรือยัง</span>
+        <h2>โลกใบใหม่รอคุณอยู่</h2>
+        <p>คัดลอก IP แล้วเข้าเกมได้เลย เดี๋ยวเจอกันในเซิร์ฟเวอร์</p>
+        <div class="cta-actions">
+          <button class="btn btn-primary" data-copy="play.pieapplesmp.pp.ua">คัดลอก IP Java</button>
+          <a href="#join" class="btn btn-ghost">ดูขั้นตอนการเข้า</a>
         </div>
       </div>
     </section>
@@ -228,13 +745,40 @@
 
   <footer class="footer">
     <div class="footer-inner">
-      <div class="logo">
-        <img src="logo.jpeg" alt="Pieapple SMP" class="logo-img" />
-        Pieapple<span class="logo-accent"> SMP</span>
+      <div class="footer-brand">
+        <span class="server-logo" aria-label="โลโก้เซิร์ฟเวอร์ Pieapple SMP"></span>
+        <div class="footer-brand-text">
+          <span class="logo-text">Pieapple<em>SMP</em></span>
+          <p>เซิร์ฟเวอร์ Minecraft survival ภาษาไทย ที่สร้างโดยผู้เล่น เพื่อผู้เล่น</p>
+        </div>
       </div>
-      <p class="footer-note">&copy; <span id="year"></span>Pieapple SMP. Not affiliated with Mojang or Microsoft.</p>
+      <nav class="footer-links" aria-label="ลิงก์ท้ายเว็บ">
+        <a href="#home">หน้าหลัก</a>
+        <a href="#join">วิธีเข้าร่วม</a>
+        <a href="#team">ทีมงาน</a>
+        <a href="#rules">กฎเซิร์ฟเวอร์</a>
+      </nav>
+      <div class="footer-meta">
+        <p>&copy; <span id="year"></span> Pieapple SMP · ไม่ได้เป็นส่วนหนึ่งของ Mojang หรือ Microsoft</p>
+        <p class="mono">play.pieapplesmp.pp.ua</p>
+      </div>
     </div>
+
   </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="ดูภาพผลงาน">
+    <button class="lightbox-close" id="lightboxClose" aria-label="ปิด">✕</button>
+    <figure>
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <button class="to-top" id="toTop" aria-label="กลับขึ้นด้านบน">
+    <svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">คัดลอกแล้ว!</div>
 
   <script src="script.js"></script>
 </body>
