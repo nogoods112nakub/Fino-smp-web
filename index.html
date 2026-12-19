@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pieapple SMP — เซิร์ฟเวอร์ Minecraft เอาชีวิตรอด</title>
-  <meta name="description" content="Pieapple SMP เซิร์ฟเวอร์ Minecraft survival และ Lifesteal ภาษาไทย เล่นได้ทั้ง Java และ Bedrock โลกไม่รีเซ็ต ไม่มีขายของโกง ระบบเคลมที่ดิน และชุมชนที่อบอุ่น" />
+  <meta name="description" content="Pieapple SMP เซิร์ฟเวอร์ Minecraft มี 2 โหมดทั้ง SMP (Survival) และ Lifesteal ภาษาไทย เล่นได้ทั้ง Java และ Bedrock โลกไม่รีเซ็ต ไม่มีขายของโกง ระบบเคลมที่ดิน และชุมชนที่อบอุ่น" />
   <meta name="theme-color" content="#06080f" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -86,6 +86,107 @@
       border-color: rgba(255, 77, 109, 0.45) !important;
       color: #ff7a92 !important;
     }
+
+    .badge-smp {
+      border-color: rgba(52, 211, 153, 0.45) !important;
+      color: #6ee7b7 !important;
+    }
+
+    .modes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto 2rem;
+    }
+
+    .mode-card {
+      background: rgba(255, 255, 255, 0.035);
+      border-radius: 20px;
+      padding: 1.75rem;
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .mode-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .mode-card.mode-smp {
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+
+    .mode-card.mode-smp:hover {
+      border-color: rgba(52, 211, 153, 0.65);
+      box-shadow: 0 14px 36px rgba(52, 211, 153, 0.12);
+    }
+
+    .mode-card.mode-ls {
+      border-color: rgba(255, 77, 109, 0.3);
+    }
+
+    .mode-card.mode-ls:hover {
+      border-color: rgba(255, 77, 109, 0.65);
+      box-shadow: 0 14px 36px rgba(255, 77, 109, 0.14);
+    }
+
+    .mode-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      width: fit-content;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .mode-smp .mode-tag {
+      background: rgba(52, 211, 153, 0.14);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.3);
+    }
+
+    .mode-ls .mode-tag {
+      background: rgba(255, 77, 109, 0.14);
+      color: #ff7a92;
+      border: 1px solid rgba(255, 77, 109, 0.3);
+    }
+
+    .mode-card h3 {
+      margin: 0;
+      font-size: 1.4rem;
+    }
+
+    .mode-card > p {
+      margin: 0;
+      opacity: 0.85;
+      line-height: 1.6;
+    }
+
+    .mode-list {
+      list-style: none;
+      padding: 0;
+      margin: 0.25rem 0 0;
+      display: grid;
+      gap: 0.45rem;
+      font-size: 0.94rem;
+      opacity: 0.92;
+    }
+
+    .mode-list li::before {
+      content: "•";
+      margin-right: 0.55rem;
+      font-weight: 700;
+    }
+
+    .mode-smp .mode-list li::before { color: #34d399; }
+    .mode-ls .mode-list li::before { color: #ff5c77; }
 
     /* ===== Lanyard Team Presence Styles ===== */
     .avatar-lanyard-wrap {
@@ -188,7 +289,7 @@
 
       <nav class="nav-links" id="navLinks" aria-label="เมนูหลัก">
         <a href="#home" class="active">หน้าหลัก</a>
-        <a href="#lifesteal">Lifesteal</a>
+        <a href="#modes">โหมดเกม</a>
         <a href="#join">วิธีเข้าร่วม</a>
         <a href="#team">ทีมงาน</a>
         <a href="#rules">กฎเซิร์ฟเวอร์</a>
@@ -229,7 +330,7 @@
           </div>
 
           <p class="hero-sub">
-            เซิร์ฟเวอร์ Minecraft survival พร้อมระบบ Lifesteal ภาษาไทยที่เล่นลื่น โลกไม่รีเซ็ต
+            เซิร์ฟเวอร์ Minecraft ภาษาไทยที่มี 2 โหมดในเซิร์ฟเดียว ทั้ง <strong>SMP (เอาชีวิตรอด)</strong> และ <strong>Lifesteal</strong> เล่นลื่น โลกไม่รีเซ็ต
             ไม่มีระบบขายของโกง มีระบบเคลมที่ดิน และชุมชนที่พร้อมต้อนรับคุณ
             ไม่ว่าคุณจะเล่น Java หรือ Bedrock
           </p>
@@ -245,6 +346,7 @@
           <div class="hero-badges">
             <span>Java Edition</span>
             <span>Bedrock Edition</span>
+            <span class="badge-smp">🌳 SMP</span>
             <span class="badge-lifesteal">❤️ Lifesteal</span>
             <span>เวอร์ชัน 1.16+</span>
             <span>เล่นฟรี ไม่มี pay-to-win</span>
@@ -329,8 +431,8 @@
 
     <div class="ticker" aria-hidden="true">
       <div class="ticker-track">
-        <span>SURVIVAL</span><i>◆</i><span>LIFESTEAL</span><i>◆</i><span>NO PAY-TO-WIN</span><i>◆</i><span>LAND CLAIM</span><i>◆</i><span>JAVA + BEDROCK</span><i>◆</i><span>COMMUNITY EVENTS</span><i>◆</i><span>โลกไม่รีเซ็ต</span><i>◆</i>
-        <span>SURVIVAL</span><i>◆</i><span>LIFESTEAL</span><i>◆</i><span>NO PAY-TO-WIN</span><i>◆</i><span>LAND CLAIM</span><i>◆</i><span>JAVA + BEDROCK</span><i>◆</i><span>COMMUNITY EVENTS</span><i>◆</i><span>โลกไม่รีเซ็ต</span><i>◆</i>
+        <span>SMP</span><i>◆</i><span>LIFESTEAL</span><i>◆</i><span>NO PAY-TO-WIN</span><i>◆</i><span>LAND CLAIM</span><i>◆</i><span>JAVA + BEDROCK</span><i>◆</i><span>COMMUNITY EVENTS</span><i>◆</i><span>โลกไม่รีเซ็ต</span><i>◆</i>
+        <span>SMP</span><i>◆</i><span>LIFESTEAL</span><i>◆</i><span>NO PAY-TO-WIN</span><i>◆</i><span>LAND CLAIM</span><i>◆</i><span>JAVA + BEDROCK</span><i>◆</i><span>COMMUNITY EVENTS</span><i>◆</i><span>โลกไม่รีเซ็ต</span><i>◆</i>
       </div>
     </div>
 
@@ -460,37 +562,44 @@
       </div>
     </section>
 
-    <!-- ================= LIFESTEAL ================= -->
-    <section class="section section-alt" id="lifesteal">
+    <!-- ================= GAME MODES (SMP & LIFESTEAL) ================= -->
+    <section class="section section-alt" id="modes">
+      <div id="lifesteal" aria-hidden="true"></div>
       <div class="section-head reveal">
-        <span class="eyebrow">ระบบเด่น</span>
-        <h2 class="section-title">❤️ Lifesteal SMP</h2>
-        <p class="section-lead">ทุกการต่อสู้มีความหมาย ขโมยหัวใจจากคู่ต่อสู้เพื่อแข็งแกร่งขึ้น และระวังอย่าให้หัวใจของคุณหมด</p>
+        <span class="eyebrow">โหมดเกมในเซิร์ฟเวอร์</span>
+        <h2 class="section-title">2 โหมดให้เลือกเล่น</h2>
+        <p class="section-lead">จะสายชิลสร้างบ้านใน <strong>SMP</strong> หรือสายลุยชิงหัวใจใน <strong>Lifesteal</strong> ก็เล่นได้ในเซิร์ฟเดียวกัน ทั้ง Java และ Bedrock</p>
       </div>
 
-      <div class="lifesteal-grid">
-        <article class="lifesteal-card reveal">
-          <div class="ls-icon" aria-hidden="true">⚔️</div>
-          <h3>สู้เพื่อชิงหัวใจ</h3>
-          <p>เมื่อเอาชนะผู้เล่นอื่นในการต่อสู้ได้ คุณจะได้รับหัวใจเพิ่มจากอีกฝ่ายทันที</p>
+      <div class="modes-grid">
+        <article class="mode-card mode-smp reveal">
+          <span class="mode-tag">🌳 SURVIVAL</span>
+          <h3>SMP</h3>
+          <p>โหมดเอาชีวิตรอดแนวบ้าน ๆ เล่นชิล ๆ ยาว ๆ โลกไม่รีเซ็ต เหมาะสำหรับสายสร้าง ฟาร์ม และเล่นกับเพื่อน</p>
+          <ul class="mode-list">
+            <li>เคลมที่ดินป้องกันบ้านและของสะสม</li>
+            <li>เศรษฐกิจผู้เล่น ร้านค้า และตลาดชุมชน</li>
+            <li>Tree Capitator, Vein Miner และ EssentialsX</li>
+            <li>โกดังเก็บของขนาดใหญ่และเครื่องเล่นเพลง</li>
+          </ul>
         </article>
 
-        <article class="lifesteal-card reveal">
-          <div class="ls-icon" aria-hidden="true">💔</div>
-          <h3>เสียหัวใจเมื่อพ่ายแพ้</h3>
-          <p>ทุกครั้งที่ถูกกำจัดโดยผู้เล่น คุณจะสูญเสียหัวใจ 1 ดวง ทำให้ทุกการตัดสินใจต้องวางแผนให้ดี</p>
-        </article>
-
-        <article class="lifesteal-card reveal">
-          <div class="ls-icon" aria-hidden="true">🤝</div>
-          <h3>สร้างพันธมิตรหรือท้าดวล</h3>
-          <p>จับทีมกับเพื่อนเพื่อป้องกันหัวใจของคุณ หรือออกไปท้าดวลเพื่อสะสมหัวใจให้มากที่สุด</p>
+        <article class="mode-card mode-ls reveal">
+          <span class="mode-tag">❤️ PVP SURVIVAL</span>
+          <h3>Lifesteal</h3>
+          <p>โหมดเอาชีวิตรอดสายเดือดที่ทุกการต่อสู้มีความหมาย ขโมยหัวใจจากคู่ต่อสู้เพื่อแข็งแกร่งขึ้น และระวังอย่าให้หัวใจหมด</p>
+          <ul class="mode-list">
+            <li>เอาชนะผู้เล่นอื่นเพื่อชิงหัวใจเพิ่มทันที</li>
+            <li>ถูกกำจัดโดยผู้เล่นจะเสียหัวใจ 1 ดวง</li>
+            <li>สร้างพันธมิตรป้องกันทีม หรือออกไปท้าดวล</li>
+            <li>เล่นข้ามแพลตฟอร์มได้ทั้ง Java และ Bedrock</li>
+          </ul>
         </article>
       </div>
 
       <div class="ls-banner reveal">
-        <span>พร้อมท้าทายฝีมือในโหมด <strong>Lifesteal</strong> แล้วหรือยัง? เข้าเล่นได้ทั้ง Java และ Bedrock</span>
-        <span class="ls-hearts" aria-hidden="true">❤️❤️❤️❤️❤️</span>
+        <span>เข้าเล่นได้ทั้ง <strong>SMP</strong> และ <strong>Lifesteal</strong> ผ่าน IP เดียว: <code>play.pieapplesmp.pp.ua</code></span>
+        <span class="ls-hearts" aria-hidden="true">🌳 ❤️</span>
       </div>
     </section>
 
@@ -883,7 +992,7 @@
       <div class="about-us-grid">
         <article class="about-us-card reveal">
           <h3>🌎 เกี่ยวกับเซิร์ฟ</h3>
-          <p>เซิร์ฟ Survival แนวบ้าน ๆ เน้นเล่นชิล ๆ สร้างบ้าน ทำฟาร์ม ขุดแร่ ซื้อขาย และเล่นกับเพื่อน พร้อมระบบ Lifesteal เพิ่มความสนุก</p>
+          <p>มีให้เล่นถึง 2 โหมด ทั้ง <strong>SMP</strong> (Survival แนวบ้าน ๆ เน้นชิล สร้างบ้าน ทำฟาร์ม ขุดแร่ ซื้อขาย) และ <strong>Lifesteal</strong> (สายลุย PvP ชิงหัวใจ)</p>
         </article>
 
         <article class="about-us-card reveal">
@@ -989,7 +1098,7 @@
       </div>
       <nav class="footer-links" aria-label="ลิงก์ท้ายเว็บ">
         <a href="#home">หน้าหลัก</a>
-        <a href="#lifesteal">Lifesteal</a>
+        <a href="#modes">โหมดเกม</a>
         <a href="#join">วิธีเข้าร่วม</a>
         <a href="#team">ทีมงาน</a>
         <a href="#rules">กฎเซิร์ฟเวอร์</a>
